@@ -791,7 +791,7 @@
     </button>
 
     <div class="note">
-      <b style="color:var(--muted)">Fuente:</b> elaboración propia según la legislación electoral de cada provincia al 20 de agosto de 2026.
+      <b style="color:var(--muted)">Fuente:</b> elaboración propia según la legislación electoral de cada provincia al 13 de diciembre de 2026.
       <br>
       <b style="color:var(--muted)">Autor:</b> Gonzalo Sagarraga
       <span class="contact-icons">
@@ -814,7 +814,7 @@
   <main class="mapwrap">
     <div class="map-col">
       <div class="maptop">
-        <span class="updated">ACT. 20·08·2026</span>
+        <span class="updated">ACT. 13·12·2026</span>
       </div>
       <div class="mapcanvas" id="mapcanvas">
         <div class="map-zoom-wrap" id="mapZoomWrap">
@@ -845,7 +845,7 @@
     </aside>
 
     <div class="note">
-      <b style="color:var(--muted)">Fuente:</b> elaboración propia según la legislación electoral de cada provincia al 20 de agosto de 2026.
+      <b style="color:var(--muted)">Fuente:</b> elaboración propia según la legislación electoral de cada provincia al 13 de diciembre de 2026.
       <br>
       <b style="color:var(--muted)">Autor:</b> Gonzalo Sagarraga
       <span class="contact-icons">
@@ -1314,24 +1314,24 @@ const PROVINCES = [
     obs:"Diseño de boleta horizontal (filas por partido político, columnas por cargos a elegir) con casillero \"Voto lista completa\"."
   },
   {
-    id:"santacruz", name:"Santa Cruz", cat:"partidaria",
-    boleta:"Boleta partidaria",
-    ley:"Sin ley vigente (se rige por legislación supletoria)",
+    id:"santacruz", name:"Santa Cruz", cat:"bup",
+    boleta:"Boleta Única de Papel",
+    ley:"Código Electoral Provincial (sancionado el 26/11/2026, todavía sin promulgar)",
     link:"https://www.argentina.gob.ar/dine/normativa-electoral/santa-cruz",
     caracteristicas:"Poder Ejecutivo: Elección por simple mayoría considerando la provincia como distrito único.<br><br>Poder Legislativo: Doble sistema. Diputados por distrito único distribuidos según sistema D'Hont (piso del 3%); y Diputados electos a razón de uno por municipio (14 municipios) por mayoría simple.",
-    primarias:"Sin elecciones primarias",
+    primarias:"Sin elecciones primarias por ahora: el Código Electoral sancionado el 26/11/2026 incorpora PASO obligatorias, pero el gobernador anunció que las va a vetar",
     legislatura:"Unicameral",
-    obs:"Se encuentra debatiendo una reforma electoral luego del vencimiento de la Ley Electoral Provincial Transitoria N° 3929 el 31 de diciembre de 2025."
+    obs:"El nuevo Código Electoral establece una Boleta Única de Sufragio para las elecciones de 2027: una sola hoja vertical (columnas por agrupación, filas por categoría, similar a la nacional), con fotos de los candidatos y casillero \"Voto lista completa\".<br><br>El gobernador anunció que vetará el Código por las PASO; a diciembre de 2026 todavía no fue promulgado."
   },
   {
     id:"santafe", name:"Santa Fe", cat:"bup",
     boleta:"Boleta Única de Papel",
-    ley:"Ley Provincial N° 12.367 (2004)",
-    link:"https://www.argentina.gob.ar/normativa/provincial/ley-12367-123456789-0abc-defg-763-2100svorpyel/actualizacion",
-    caracteristicas:"Poder Ejecutivo: Elección por simple mayoría considerando la provincia como distrito único.<br><br>Poder Legislativo: <br>Diputados: tomando la provincia como distrito único, se reparten bancas primero por sistema mayoritario, 28 cargos para el partido que obtenga el mayor número de votos y 22 a los demás partidos, a repartir por sistema de representación proporional según método D'Hont (piso de 3%). <br><br>Senadores: circunscripciones uninominales, cada uno de los departamento elige un senador por simple mayoría.",
-    primarias:"Elecciones Primarias, Abiertas, Simultáneas y Obligatorias (Art. 1 Ley 12.367)",
+    ley:"Código Electoral y de Partidos Políticos - Ley N° 14.478 (2026)",
+    link:"https://www.santafe.gob.ar/ms/tribunalelectoral/wp-content/uploads/sites/84/2026/09/Texto-Original-Ley-N°-14478.pdf",
+    caracteristicas:"Poder Ejecutivo: Elección por simple mayoría considerando la provincia como distrito único.<br><br>Poder Legislativo: <br>Diputados: tomando la provincia como distrito único, desde 2027 las 50 bancas se reparten por sistema de representación proporcional según método D'Hont (piso del 4% del padrón). La Constitución de 2025 eliminó la mayoría automática de 28 bancas para la lista más votada. <br><br>Senadores: circunscripciones uninominales, cada uno de los departamento elige un senador por simple mayoría.",
+    primarias:"Elecciones Primarias, Abiertas, Simultáneas y Obligatorias (Ley 14.478)",
     legislatura:"Bicameral",
-    obs:"Sistema de boleta única distinto a los demás: separa las categorías de cargos a elegir en boletas distintas de las mismas características, imposibilitando el voto de lista completa.<br><br>Actualmente se encuentra debatiendo este sistema."
+    obs:"Desde 2027, en las elecciones generales se vota con tres boletas únicas horizontales: Gobernador y Diputados, Senador departamental, e Intendente y Concejales. Las que agrupan más de una categoría tienen casillero \"Voto lista completa\".<br><br>En las PASO sigue habiendo cinco boletas, una por categoría (2011–2025 también se votaba así en las generales)."
   },
   {
     id:"santiago", name:"Santiago del Estero", cat:"partidaria",
@@ -2218,7 +2218,7 @@ function buildCompareMap(svgId, legendId, selectId, updatedId, initialVarId){
   }
 
   selectEl.addEventListener('change', ()=> setVariable(selectEl.value));
-  if(updatedEl) updatedEl.textContent = 'ACT. 20·08·2026';
+  if(updatedEl) updatedEl.textContent = 'ACT. 13·12·2026';
   const startId = (initialVarId && VARIABLES.some(v=>v.id===initialVarId)) ? initialVarId : VARIABLES[0].id;
   selectEl.value = startId;
   setVariable(startId);
@@ -2798,7 +2798,7 @@ const STORY_STEPS = [
   },
   {
     title: "Pocas provincias han adoptado el sistema electrónico",
-    text: "Solo 3 de las 24 jurisdicciones —CABA, Neuquén y Salta— usan Boleta Única Electrónica. La mayoría (15) todavía vota con boleta partidaria, y 6 usan Boleta Única de Papel.",
+    text: "Solo 3 de las 24 jurisdicciones —CABA, Neuquén y Salta— usan Boleta Única Electrónica. La mayoría (14) todavía vota con boleta partidaria, y 7 usan Boleta Única de Papel.",
     variableId: "boleta",
     highlight: () => PROVINCES.filter(p => p.cat === "electronica").map(p=>p.id)
   },
