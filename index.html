@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mapa Interactivo de Argentina">
 <meta property="og:description" content="24 provincias, 17 variables: tipo de boleta, sistema legislativo, alianzas presidenciales, IDH, PBG y más. Compará dos mapas o recorré la línea de tiempo de Argentina.">
-<meta property="og:image" content="og-image.png">
+<meta property="og:image" content="https://gsagarraga.github.io/boletas.argentina/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://gsagarraga.github.io/">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mapa Interactivo de Argentina">
 <meta name="twitter:description" content="24 provincias, 17 variables: tipo de boleta, sistema legislativo, alianzas presidenciales, IDH, PBG y más.">
-<meta name="twitter:image" content="og-image.png">
+<meta name="twitter:image" content="https://gsagarraga.github.io/boletas.argentina/og-image.png">
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238fb2f7'/%3E%3Cstop offset='1' stop-color='%233f6fd6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M14 24h36l-3.4 27.4A4 4 0 0 1 42.6 55H21.4a4 4 0 0 1-4-3.6L14 24z' fill='url(%23g)'/%3E%3Crect x='11' y='16' width='42' height='10' rx='3' fill='url(%23g)'/%3E%3Crect x='27' y='18.7' width='10' height='4.6' rx='1.4' fill='%230a0a0a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -727,6 +727,7 @@
   @media (prefers-reduced-motion: reduce){
     *{ transition: none !important; }
   }
+#mapsvg [role="button"]:focus-visible{outline:3px solid currentColor;outline-offset:3px;opacity:1;}
 </style>
 </head>
 <body>
@@ -836,7 +837,7 @@
     </div>
 
     <aside class="legend-rail">
-      <select class="var-select" id="mainVarSelect"></select>
+      <select class="var-select" id="mainVarSelect" aria-label="Variable del mapa"></select>
       <div class="legend" id="legend"></div>
       <p class="hint">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
@@ -890,7 +891,7 @@
   <div class="compare-grid">
     <section class="compare-col" data-col="A">
       <div class="compare-col-head">
-        <select class="var-select" id="varSelectA"></select>
+        <select class="var-select" id="varSelectA" aria-label="Variable del mapa A"></select>
         <span class="updated" id="updatedA"></span>
       </div>
       <div class="compare-col-body">
@@ -906,7 +907,7 @@
 
     <section class="compare-col" data-col="B">
       <div class="compare-col-head">
-        <select class="var-select" id="varSelectB"></select>
+        <select class="var-select" id="varSelectB" aria-label="Variable del mapa B"></select>
         <span class="updated" id="updatedB"></span>
       </div>
       <div class="compare-col-body">
@@ -935,13 +936,13 @@
   <div class="correlation-body">
     <div class="correlation-controls">
       <label class="corr-label">Eje X
-        <select class="var-select" id="corrXSelect"></select>
+        <select class="var-select" id="corrXSelect" aria-label="Variable horizontal"></select>
       </label>
       <label class="corr-label">Eje Y
-        <select class="var-select" id="corrYSelect"></select>
+        <select class="var-select" id="corrYSelect" aria-label="Variable vertical"></select>
       </label>
       <label class="corr-label">Colorear por
-        <select class="var-select" id="corrColorSelect"></select>
+        <select class="var-select" id="corrColorSelect" aria-label="Variable de color"></select>
       </label>
     </div>
     <div class="correlation-main">
@@ -1036,9 +1037,9 @@
 <div class="tooltip" id="tooltip"></div>
 
 <!-- ============ FULL-SCREEN PANEL ============ -->
-<div class="scrim" id="scrim">
+<div class="scrim" id="scrim" role="dialog" aria-labelledby="panelTitle" aria-modal="true" inert>
   <button class="close" id="closeBtn" aria-label="Cerrar">✕</button>
-  <div class="panel" id="panel" role="dialog" aria-modal="true">
+  <div class="panel" id="panel">
     <div class="panel-inner">
       <div class="panel-top">
         <span class="badge" id="panelBadge"></span>
@@ -1901,6 +1902,21 @@ function buildMainMap(){
   elements['caba'] = g;
   elements['caba_dot'] = dot;
 
+  PROVINCES.forEach(p=>{
+    const node = elements[p.id];
+    if(!node) return;
+    node.setAttribute('role','button');
+    node.setAttribute('tabindex','0');
+    node.setAttribute('aria-label','Ver ficha de '+p.name);
+    node.setAttribute('aria-haspopup','dialog');
+    node.addEventListener('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '){
+        e.preventDefault();
+        openPanel(p);
+      }
+    });
+  });
+
   function applyFilter(){
     Object.keys(elements).forEach(id=>{
       if(id === 'caba_dot') return;
@@ -2006,7 +2022,10 @@ const fCaracteristicas = document.getElementById('fCaracteristicas');
 const fPrimarias = document.getElementById('fPrimarias');
 const fObs = document.getElementById('fObs');
 
+let previousFocus;
 function openPanel(p){
+  previousFocus=document.activeElement;
+  scrim.removeAttribute('inert');
   hideTooltip();
   document.querySelectorAll('.province').forEach(c=>c.classList.toggle('active', c.dataset.id===p.id));
   panelBadge.className = 'badge ' + p.cat;
@@ -2021,6 +2040,7 @@ function openPanel(p){
   fObs.innerHTML = p.obs;
   renderAvgCompare(p);
   scrim.classList.add('show');
+  document.getElementById('closeBtn').focus({preventScroll:true});
   document.getElementById('panel').scrollTop = 0;
 }
 
@@ -2050,7 +2070,19 @@ function renderAvgCompare(p){
   });
 }
 
+scrim.addEventListener('keydown',e=>{
+  if(e.key!=='Tab') return;
+  const focusable=[...scrim.querySelectorAll('a[href],button:not([disabled])')].filter(el=>el.getClientRects().length);
+  const first=focusable[0],last=focusable[focusable.length-1];
+  if(document.activeElement===(e.shiftKey?first:last)){
+    e.preventDefault();
+    (e.shiftKey?last:first).focus();
+  }
+});
 function closePanel(){
+  if(!scrim.classList.contains('show')) return;
+  scrim.setAttribute('inert','');
+  if(previousFocus && previousFocus.isConnected) previousFocus.focus({preventScroll:true});
   scrim.classList.remove('show');
   document.querySelectorAll('.province').forEach(c=>c.classList.remove('active'));
 }

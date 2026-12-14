@@ -12,4 +12,11 @@ tabla.html mantiene otra representación en ROWS. Los nombres de categoría del 
 
 Compará las 24 clasificaciones por distrito entre mapa y tabla. Revisá también el texto de las fichas y la selección de años en la línea de tiempo.
 
+
+## Pruebas de la actualización
+
+Los trazados principales y el marcador de CABA comparten el control de teclado. El panel mantiene el foco mientras está abierto. Probá la apertura y el cierre en los 24 distritos y volvé a comparar la tabla.
+
+Desde la raíz, ejecutá `python tests/verificar.py` con Python 3. El control usa la biblioteca estándar y lee los archivos locales.
+
 [Volver al proyecto](README.md)

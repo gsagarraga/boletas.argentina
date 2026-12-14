@@ -1,6 +1,6 @@
 # Mejoras propuestas · Boletas Argentina
 
-- [ ] Automatizar la comparación por jurisdicción entre las fichas y ROWS. Los totales agregados pueden ocultar intercambios.
+- [x] Automatizar la comparación por jurisdicción entre las fichas y ROWS. Los totales agregados pueden ocultar intercambios.
 - [ ] Coordinar las actualizaciones con como.votamos registrando las fechas de corte respectivas.
 
 ## Cómo verificar los resultados
