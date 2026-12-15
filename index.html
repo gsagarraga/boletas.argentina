@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mapa Interactivo de Argentina</title>
+<title>¿Cómo vota Argentina? · Mapa electoral</title>
 <meta name="description" content="Mapa interactivo de las 24 jurisdicciones argentinas: tipo de boleta, sistema legislativo, primarias, alianzas presidenciales, IDH, PBG y más. Modo de comparación y línea de tiempo de Argentina (electoral y económica).">
 
 <!-- Open Graph / redes sociales -->
@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://gsagarraga.github.io/boletas.argentina/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://gsagarraga.github.io/">
+<meta property="og:url" content="https://gsagarraga.github.io/boletas.argentina/">
 <meta property="og:locale" content="es_AR">
 
 <!-- Twitter/X card -->
@@ -23,8 +23,8 @@
 <meta name="twitter:image" content="https://gsagarraga.github.io/boletas.argentina/og-image.png">
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238fb2f7'/%3E%3Cstop offset='1' stop-color='%233f6fd6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M14 24h36l-3.4 27.4A4 4 0 0 1 42.6 55H21.4a4 4 0 0 1-4-3.6L14 24z' fill='url(%23g)'/%3E%3Crect x='11' y='16' width='42' height='10' rx='3' fill='url(%23g)'/%3E%3Crect x='27' y='18.7' width='10' height='4.6' rx='1.4' fill='%230a0a0a'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+
+
 <style>
   :root{
     --bg: #0a0a0a;
@@ -729,95 +729,40 @@
   }
 #mapsvg [role="button"]:focus-visible{outline:3px solid currentColor;outline-offset:3px;opacity:1;}
 </style>
+<link rel="stylesheet" href="electoral.css">
 </head>
 <body>
 
 <div class="app">
-
-  <!-- ============ SIDEBAR ============ -->
-  <aside class="sidebar">
-    <div>
-      <div class="title-card">
-        <div class="title-card-icon">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 10l1.2 9.5a1.5 1.5 0 0 0 1.5 1.3h8.6a1.5 1.5 0 0 0 1.5-1.3L19 10"/>
-            <rect x="3.5" y="7.5" width="17" height="3" rx="1"/>
-            <rect x="10.2" y="8.3" width="3.6" height="1.4" rx="0.5" fill="currentColor" stroke="none"/>
-          </svg>
-        </div>
-        <div class="title-card-text">
-          <p class="eyebrow eyebrow-flag">
-            <svg width="15" height="10" viewBox="0 0 24 16" style="border-radius:2px;flex:none;">
+  <header class="mast"><div class="frame">
+    <div class="brandline"><svg width="15" height="10" viewBox="0 0 24 16" style="border-radius:2px;flex:none;">
               <rect x="0" y="0" width="24" height="16" fill="#75AADB"/>
               <rect x="0" y="5.33" width="24" height="5.34" fill="#FFFFFF"/>
               <circle cx="12" cy="8" r="2.3" fill="#F6B40E" stroke="#85340A" stroke-width="0.35"/>
-            </svg>
-            Argentina
-          </p>
-          <h1 id="mainTitle">Tipo de boleta electoral<span id="mainTitleSub">Sistema electoral</span></h1>
-        </div>
-      </div>
-      <p class="lede">Elegí una variable en el mapa y explorá cómo varía entre las 24 jurisdicciones argentinas. Tocá una provincia para ver su ficha completa, con todos los datos cargados y su comparación con el promedio nacional.</p>
-      <p class="lede lede-more">Este proyecto arrancó como un análisis de tipos de boleta electoral — si te interesa esa parte en particular, <a class="inline-link" href="https://gsagarraga.github.io/eltipodeboleta.importa/" target="_blank" rel="noopener">acá podés encontrar el análisis original</a>.</p>
+            </svg> Mapa electoral</div>
+    <nav class="nav-actions">
+      <a class="sim-link" href="https://gsagarraga.github.io/como.votamos/">Simuladores ↗</a>
+      <a class="data-link" href="tabla.html">Tabla de datos →</a>
+    </nav>
+  </div></header>
+  <main class="explorer frame">
+    <div class="intro">
+      <h1>¿Cómo vota <em>Argentina?</em></h1>
+      <p>Explorá las 24 jurisdicciones y compará sus boletas, sus sistemas electorales y sus indicadores sociales y económicos.</p>
     </div>
+        <aside class="legend-rail">
+      <label class="eyelabel" for="mainVarSelect">Variable del mapa</label><select class="var-select" id="mainVarSelect" aria-label="Variable del mapa"></select>
+      <div class="legend" id="legend"></div>
+      <p class="hint">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span id="mainHintText">Tocá una cifra para filtrar o una provincia para abrir su ficha.</span>
+      </p>
+    </aside>
 
-    <button class="compare-cta" id="compareToggle" type="button">
-      <span class="compare-cta-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3L4 7l4 4"/><path d="M4 7h16"/><path d="M16 21l4-4-4-4"/><path d="M20 17H4"/></svg>
-      </span>
-      <span class="compare-cta-text">
-        <span class="compare-cta-title">Modo de comparación</span>
-        <span class="compare-cta-sub">Dos mapas lado a lado o línea de tiempo de Argentina</span>
-      </span>
-    </button>
 
-    <button class="compare-cta" id="correlationToggle" type="button">
-      <span class="compare-cta-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="16" r="2"/><circle cx="12" cy="9" r="2"/><circle cx="18" cy="13" r="2"/><circle cx="15" cy="6" r="2"/><path d="M3 20h18"/></svg>
-      </span>
-      <span class="compare-cta-text">
-        <span class="compare-cta-title">Modo correlación</span>
-        <span class="compare-cta-sub">Relación entre dos variables en un gráfico</span>
-      </span>
-    </button>
-
-    <button class="compare-cta" id="storyToggle" type="button">
-      <span class="compare-cta-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      </span>
-      <span class="compare-cta-text">
-        <span class="compare-cta-title">Modo relato</span>
-        <span class="compare-cta-sub">Recorrido guiado por 10 hallazgos de los datos</span>
-      </span>
-    </button>
-
-    <div class="note">
-      <b style="color:var(--muted)">Fuente:</b> elaboración propia según la legislación electoral de cada provincia al 13 de diciembre de 2026.
-      <br>
-      <b style="color:var(--muted)">Autor:</b> Gonzalo Sagarraga
-      <span class="contact-icons">
-        <a href="https://instagram.com/gsagarraga" target="_blank" rel="noopener" class="icon-link" aria-label="Instagram" title="Instagram: @gsagarraga">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-        </a>
-        <a href="https://linkedin.com/in/gsagarraga" target="_blank" rel="noopener" class="icon-link" aria-label="LinkedIn" title="LinkedIn: gsagarraga">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4v11H4z"/><circle cx="6" cy="4.5" r="2"/><path d="M11 9h4v2s1-2.3 4-2.3 4.5 2 4.5 5.6V20h-4v-5.5c0-1.3-.5-2.5-2-2.5s-2.5 1.2-2.5 2.5V20h-4z"/></svg>
-        </a>
-        <a href="mailto:gsagarraga@gmail.com" class="icon-link" aria-label="Email" title="gsagarraga@gmail.com">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-        </a>
-      </span>
-      <br>
-      <a href="tabla.html" target="_blank" rel="noopener" class="contact-link table-link">Ver tabla de datos completa ↗</a>
-    </div>
-  </aside>
-
-  <!-- ============ MAP ============ -->
-  <main class="mapwrap">
     <div class="map-col">
-      <div class="maptop">
-        <span class="updated">ACT. 13·12·2026</span>
-      </div>
-      <div class="mapcanvas" id="mapcanvas">
+      <div class="mapcap"><span id="mainTitle">Tipo de boleta electoral<span id="mainTitleSub"></span></span><time datetime="2026-12-13">13 dic 2026</time></div>
+            <div class="mapcanvas" id="mapcanvas">
         <div class="map-zoom-wrap" id="mapZoomWrap">
           <svg id="mapsvg" viewBox="-10 -644 816 1885" xmlns="http://www.w3.org/2000/svg"></svg>
         </div>
@@ -833,23 +778,45 @@
           </button>
         </div>
       </div>
-      <p class="credit">Mapa geográfico real — tocá o pasá el mouse sobre cada provincia. Con la rueda del mouse o los botones podés hacer zoom.</p>
+
+      <select class="district var-select" aria-label="Abrir ficha por jurisdicción" id="district"><option value="">Elegí una jurisdicción…</option></select>
     </div>
+    <nav class="explore-more" aria-label="Herramientas del mapa">    <button class="compare-cta" id="compareToggle" type="button">
+      <span class="compare-cta-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3L4 7l4 4"/><path d="M4 7h16"/><path d="M16 21l4-4-4-4"/><path d="M20 17H4"/></svg>
+      </span>
+      <span class="compare-cta-text">
+        <span class="compare-cta-title">Compará provincias</span>
+        <span class="compare-cta-sub">Dos mapas lado a lado y una línea de tiempo</span>
+      </span>
+    </button>
 
-    <aside class="legend-rail">
-      <select class="var-select" id="mainVarSelect" aria-label="Variable del mapa"></select>
-      <div class="legend" id="legend"></div>
-      <p class="hint">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
-        <span id="mainHintText">Seleccioná una categoría para filtrar el mapa, o tocá una provincia para ver su ficha completa.</span>
-      </p>
-    </aside>
+    <button class="compare-cta" id="correlationToggle" type="button">
+      <span class="compare-cta-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="16" r="2"/><circle cx="12" cy="9" r="2"/><circle cx="18" cy="13" r="2"/><circle cx="15" cy="6" r="2"/><path d="M3 20h18"/></svg>
+      </span>
+      <span class="compare-cta-text">
+        <span class="compare-cta-title">Cruzá variables</span>
+        <span class="compare-cta-sub">Relación entre dos variables en un gráfico</span>
+      </span>
+    </button>
 
-    <div class="note">
-      <b style="color:var(--muted)">Fuente:</b> elaboración propia según la legislación electoral de cada provincia al 13 de diciembre de 2026.
-      <br>
-      <b style="color:var(--muted)">Autor:</b> Gonzalo Sagarraga
-      <span class="contact-icons">
+    <button class="compare-cta" id="storyToggle" type="button">
+      <span class="compare-cta-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </span>
+      <span class="compare-cta-text">
+        <span class="compare-cta-title">Recorré los datos</span>
+        <span class="compare-cta-sub">Diez hallazgos en un recorrido guiado</span>
+      </span>
+    </button>
+
+</nav>
+  </main>
+  <footer class="sitefoot frame">
+    <div>Elaboración propia según la legislación electoral de cada provincia al 13 de diciembre de 2026.<br>
+    Gonzalo Sagarraga · <a class="inline-link" href="https://gsagarraga.github.io/eltipodeboleta.importa/">Investigación original</a> · <a class="inline-link" href="https://gsagarraga.github.io/como.votamos/">Simuladores electorales</a></div>
+    <span class="contact-icons">
         <a href="https://instagram.com/gsagarraga" target="_blank" rel="noopener" class="icon-link" aria-label="Instagram" title="Instagram: @gsagarraga">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
         </a>
@@ -860,13 +827,8 @@
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
         </a>
       </span>
-      <br>
-      <a href="tabla.html" target="_blank" rel="noopener" class="contact-link table-link">Ver tabla de datos completa ↗</a>
-    </div>
-  </main>
-
+  </footer>
 </div>
-
 <!-- ============ COMPARE MODE ============ -->
 <div class="compare-app" id="compareApp">
   <div class="compare-topbar">
@@ -1799,6 +1761,7 @@ const tooltip = document.getElementById('tooltip');
   let scale = 1, panX = 0, panY = 0;
 
   function apply(){
+    wrap.classList.toggle('zoomed',scale>1);
     svg.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
     wrap.style.cursor = scale > 1 ? 'grab' : 'default';
   }
@@ -1818,6 +1781,19 @@ const tooltip = document.getElementById('tooltip');
   }, { passive:false });
 
   let dragging = false, startX=0, startY=0, startPanX=0, startPanY=0;
+  let touch=null;
+  wrap.addEventListener('touchstart',e=>{
+    if(scale<=1 || e.touches.length!==1){ touch=null;return; }
+    touch={x:e.touches[0].clientX-panX,y:e.touches[0].clientY-panY};
+  },{passive:true});
+  wrap.addEventListener('touchmove',e=>{
+    if(!touch || e.touches.length!==1) return;
+    e.preventDefault();
+    const bound=(v,max)=>Math.max(-max,Math.min(v,max));
+    panX=bound(e.touches[0].clientX-touch.x,wrap.clientWidth*(scale-1)/2);
+    panY=bound(e.touches[0].clientY-touch.y,wrap.clientHeight*(scale-1)/2);
+    apply();
+  },{passive:false});
   wrap.addEventListener('mousedown', (e)=>{
     if(scale <= 1) return;
     dragging = true; startX = e.clientX; startY = e.clientY; startPanX = panX; startPanY = panY;
@@ -1925,11 +1901,23 @@ function buildMainMap(){
     });
   }
 
+  const district = document.getElementById('district');
+  [...PROVINCES].sort((a,b)=>a.name.localeCompare(b.name,'es')).forEach(p=>district.add(new Option(p.name,p.id)));
+  district.addEventListener('change',()=>{
+    const province=PROVINCES.find(p=>p.id===district.value);
+    district.value='';
+    if(province) openPanel(province);
+  });
+
   function renderLegendCategorical(varDef){
     legendEl.innerHTML = '';
-    Object.keys(varDef.categories).forEach(catKey=>{
+    const order = varDef.id==='boleta' ? ['partidaria','bup','electronica'] : Object.keys(varDef.categories);
+    order.forEach(catKey=>{
       const n = PROVINCES.filter(p=>valueOf(varDef,p)===catKey).length;
-      const item = document.createElement('div');
+      const item = document.createElement('button');
+      item.type='button';
+      item.style.setProperty('--accent','var(--'+catKey+')');
+      item.setAttribute('aria-pressed',String(activeFilter===catKey));
       item.className = 'legend-item' + (activeFilter && activeFilter!==catKey ? ' dim' : '');
       item.innerHTML = '<span class="swatch" style="background:var(--'+catKey+')"></span>'
         + '<span class="legend-text"><b>'+varDef.categories[catKey]+'</b></span>'
@@ -1937,11 +1925,13 @@ function buildMainMap(){
       item.addEventListener('click', ()=>{
         activeFilter = (activeFilter === catKey) ? null : catKey;
         applyFilter();
+        const focused=document.activeElement===item;
         renderLegendCategorical(varDef);
+        if(focused) legendEl.children[order.indexOf(catKey)].focus({preventScroll:true});
       });
       legendEl.appendChild(item);
     });
-    hintTextEl.textContent = 'Seleccioná una categoría para filtrar el mapa, o tocá una provincia para ver su ficha completa.';
+    hintTextEl.textContent = 'Tocá una cifra para filtrar o una provincia para abrir su ficha.';
   }
 
   function renderLegendQuantitative(varDef){
@@ -2269,6 +2259,7 @@ function getShareURL(){
 
 let compareBuilt = false;
 function requestFullscreenSafe(){
+  if(matchMedia('(pointer: coarse), (max-width: 920px)').matches) return;
   const el = document.documentElement;
   const fn = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
   if(!fn) return;
@@ -3014,6 +3005,80 @@ document.getElementById('storyExit').addEventListener('click', exitStoryMode);
 })();
 
 buildMainMap();
+</script>
+
+<script>
+// Cada nivel visible aporta una entrada temporal. El cierre usa el control de la propia página.
+(() => {
+  const layers = [
+  [
+    "body.mode-compare",
+    "#compareExit"
+  ],
+  [
+    "body.mode-timeline",
+    "#timelineExit"
+  ],
+  [
+    "body.mode-correlation",
+    "#correlationExit"
+  ],
+  [
+    "body.mode-story",
+    "#storyExit"
+  ],
+  [
+    "#scrim.show",
+    "#closeBtn"
+  ]
+];
+  const mobile = matchMedia('(pointer: coarse), (max-width: 920px)');
+  const key = '__gsOverlay';
+  let depth = 0, waiting = false;
+  const active = () => layers.filter(([selector]) => document.querySelector(selector));
+  function sync() {
+    if (waiting || (!mobile.matches && !depth)) return;
+    const target = active().length;
+    if (target < depth) {
+      if (history.state?.[key] !== depth) { depth = target; return; }
+      waiting = true;
+      history.go(target - depth);
+      return;
+    }
+    while (depth < target) {
+      history.pushState({...history.state, [key]: depth + 1}, '');
+      depth++;
+    }
+  }
+  window.addEventListener('popstate', event => {
+    const previous = depth;
+    depth = event.state?.[key] || 0;
+    if (!waiting && depth < previous) {
+      const items = active();
+      for (const [,button] of items.slice(depth).reverse()) {
+        document.querySelector(button)?.click();
+      }
+    }
+    waiting = false;
+    // Si Adelante recupera una entrada ya cerrada, no recrear una ventana sin contenido.
+    if (depth > active().length) {
+      depth = active().length;
+      history.replaceState({...history.state,[key]:depth}, '');
+    }
+  });
+  // Los enlaces internos del menú deben conservar el destino elegido.
+  document.addEventListener('click', e => {
+    if (!depth || !e.target.closest('a[href^="#"]')) return;
+    const link = e.target.closest('a[href^="#"]');
+    if (link.target || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    depth = 0;
+    history.replaceState({...history.state,[key]:0}, '');
+  }, true);
+  const observer = new MutationObserver(sync);
+  observer.observe(document.body, {subtree:true,childList:true,attributes:true,
+    attributeFilter:['class','hidden','aria-expanded','open']});
+  sync();
+})();
 </script>
 </body>
 </html>

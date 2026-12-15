@@ -20,3 +20,9 @@ Los trazados principales y el marcador de CABA comparten el control de teclado. 
 Desde la raíz, ejecutá `python tests/verificar.py` con Python 3. El control usa la biblioteca estándar y lee los archivos locales.
 
 [Volver al proyecto](README.md)
+
+## Atrás en celulares
+
+Las páginas con paneles usan entradas temporales de historial. Los selectores de la lista layers se ordenan desde el fondo hasta la ventana superior. El código de cierre reutiliza los controles de la interfaz. Al agregar una ventana, verificá Atrás, cierre manual y regreso a la página anterior.
+
+La portada y la tabla comparten electoral.css y fonts/rubik.woff2. Mantené la licencia de la fuente. Las cifras de la portada se calculan a partir de PROVINCES y la variable seleccionada.

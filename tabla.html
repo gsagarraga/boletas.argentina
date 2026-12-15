@@ -135,6 +135,7 @@
     .scroll-track{ right:0; }
   }
 </style>
+<link rel="stylesheet" href="electoral.css">
 </head>
 <body>
 
@@ -149,7 +150,7 @@
     </div>
     <div>
       <h1>Tabla de datos — 24 distritos</h1>
-      <p>Las mismas 14 variables del mapa, en formato tabla ordenable.</p>
+      <p>Filtrá las jurisdicciones y ordená los datos por columna.</p>
     </div>
   </div>
   <a class="back-link" href="index.html" id="backLink">
@@ -291,6 +292,7 @@ function renderHead(){
       const uniqueVals = [...new Set(ROWS.map(r=>r[col.key]))].sort((a,b)=>String(a).localeCompare(String(b),'es'));
       const sel = document.createElement('select');
       sel.className = 'col-filter';
+      sel.setAttribute('aria-label','Filtrar por '+col.label);
       sel.innerHTML = '<option value="">Todas</option>' + uniqueVals.map(v=>'<option value="'+v+'">'+v+'</option>').join('');
       sel.value = columnFilters[col.key] || '';
       sel.classList.toggle('active', !!columnFilters[col.key]);
