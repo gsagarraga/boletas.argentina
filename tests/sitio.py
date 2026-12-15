@@ -70,9 +70,8 @@ for filename in ['index.html', 'index-en.html']:
     page.close()
     url = BASE if filename == 'index.html' else BASE + filename
     require(page.lang, 'Falta el idioma del documento')
-    if page.canonical != [url] or page.meta.get('og:url') != url:
-        print('Pendiente de corregir: URL canónica o social de',filename)
-    for key in ['viewport', 'description', 'og:title', 'og:image']:
+    require(page.canonical == [url] and page.meta.get('og:url') == url, 'Revisar URL de ' + filename)
+    for key in ['viewport', 'description', 'og:title', 'og:description', 'og:image', 'og:image:alt']:
         require(page.meta.get(key), 'Falta ' + key)
     print(filename, 'OK')
 
