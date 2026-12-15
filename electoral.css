@@ -48,3 +48,5 @@ body :is(div,aside,button,select,input,a,section,article,header,table,td,th,span
  .lede,.lede-more{font-size:.9rem}
  .legend-rail{margin-bottom:10px}
 }
+
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;box-shadow:0 0 0 2px var(--bg)}

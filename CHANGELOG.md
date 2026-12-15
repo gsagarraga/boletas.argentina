@@ -1,5 +1,9 @@
 # Historial · Boletas Argentina
 
+## 2026-12-15 · Portada pública y controles
+
+Se conservó el HTML de la portada. Se reforzó el indicador de foco del teclado en la hoja de estilos. Se agregaron una captura de la portada y pruebas locales.
+
 ## 2026-12-15 · Navegación móvil
 
 Se conservan los textos, el título dinámico y las 17 variables. La tabla y el mapa comparten tipografía local y tema oscuro. Atrás cierra cada vista por separado en celulares.
