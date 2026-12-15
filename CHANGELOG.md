@@ -2,7 +2,7 @@
 
 ## 2026-12-15 · Navegación móvil
 
-Nueva portada oscura con Rubik local, cifras filtrables, selección por jurisdicción y zoom táctil. Atrás cierra la ficha antes de abandonar la comparación, la correlación o el recorrido.
+Se conservan los textos, el título dinámico y las 17 variables. La tabla y el mapa comparten tipografía local y tema oscuro. Atrás cierra cada vista por separado en celulares.
 
 ## 2026-12-13 · Navegación de fichas por teclado
 
