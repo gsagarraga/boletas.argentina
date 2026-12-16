@@ -1,5 +1,9 @@
 # Historial · Boletas Argentina
 
+## 2026-12-15 · Firma de autor
+
+Firma GS. al pie, enlace al índice de proyectos y conservación del favicon y de los contactos del sitio.
+
 ## 2026-12-15 · Portada pública y controles
 
 Se mejoraron la carga inicial, el foco del teclado y los metadatos. Se agregaron una captura de la portada y pruebas locales.

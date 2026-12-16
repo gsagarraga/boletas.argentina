@@ -8,6 +8,32 @@
 <meta property="og:image:alt" content="Mapa Interactivo de Argentina">
 <link rel="preload" href="fonts/rubik.woff2" as="font" type="font/woff2" crossorigin>
 <style>:focus-visible{outline:3px solid #2786cc;outline-offset:3px;box-shadow:0 0 0 3px white}</style>
+<style>
+.gs-sign{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;text-align:left;width:100%;max-width:1160px;margin:18px auto 0;padding:16px 0 0;border-top:1px solid var(--gs-line);font:400 14px/1.35 Rubik,system-ui,sans-serif;color:var(--gs-ink);letter-spacing:normal;text-transform:none}
+.gs-sign .gs-id,.gs-sign .gs-links,.gs-sign a{display:flex;align-items:center}
+.gs-sign .gs-id{gap:10px;min-width:0}
+.gs-sign .gs-logo{align-self:flex-start;font:850 18px/20px Rubik,system-ui,sans-serif;letter-spacing:-1.2px;color:var(--gs-soft)}
+.gs-sign .gs-logo span{color:var(--gs-accent)}
+.gs-sign .gs-name{display:block;font-size:16px;font-weight:650;letter-spacing:-.35px}
+.gs-sign .gs-city{display:block;font-size:13px;color:var(--gs-soft);margin-top:2px}
+.gs-sign .gs-links{gap:0 20px;flex-wrap:wrap}
+.gs-sign a{min-height:40px;gap:6px;text-decoration:none;color:var(--gs-ink);font:500 14px/1.3 Rubik,system-ui,sans-serif;background:none;border:0;padding:0}
+.gs-sign a.gs-more{color:var(--gs-accent);font-weight:650}
+.gs-sign a.gs-more:before{content:"";height:18px;width:1px;background:var(--gs-line);margin-right:12px}
+.gs-sign a:hover,.gs-sign a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.gs-sign a:focus-visible{outline:2px solid var(--gs-accent);outline-offset:2px}
+.gs-sign svg{width:17px;height:17px;flex:none}
+@media(max-width:850px){
+.gs-sign{display:block;padding-top:15px}
+.gs-sign .gs-logo{font-size:16px;letter-spacing:-1px}
+.gs-sign .gs-links{display:flex;gap:0 8px;justify-content:space-between;margin-top:7px}
+.gs-sign a{min-height:44px;font-size:clamp(12px,3.65vw,14px)}
+.gs-sign a.gs-more{width:100%;justify-content:space-between;border-top:1px solid var(--gs-line);margin-top:3px;font-size:14px}
+.gs-sign a.gs-more:before{display:none}
+}
+@media print{.gs-sign .gs-links{display:none}}
+.gs-sign{--gs-ink:#f6eee8;--gs-soft:#c6b9b1;--gs-accent:#8acbff;--gs-line:#514944;}.note .gs-sign{margin-top:14px;position:relative;background:var(--bg);z-index:1}.note .gs-sign a{color:var(--gs-ink)}.note .gs-sign .gs-more{color:var(--gs-accent)}
+</style>
 <title>Mapa Interactivo de Argentina</title>
 <meta name="description" content="Mapa interactivo de las 24 jurisdicciones argentinas: tipo de boleta, sistema legislativo, primarias, alianzas presidenciales, IDH, PBG y más. Modo de comparación y línea de tiempo de Argentina (electoral y económica).">
 
@@ -800,20 +826,7 @@
     <div class="note">
       <b style="color:var(--muted)">Fuente:</b> elaboración propia según la legislación electoral de cada provincia al 13 de diciembre de 2026.
       <br>
-      <b style="color:var(--muted)">Autor:</b> Gonzalo Sagarraga
-      <span class="contact-icons">
-        <a href="https://instagram.com/gsagarraga" target="_blank" rel="noopener" class="icon-link" aria-label="Instagram" title="Instagram: @gsagarraga">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-        </a>
-        <a href="https://linkedin.com/in/gsagarraga" target="_blank" rel="noopener" class="icon-link" aria-label="LinkedIn" title="LinkedIn: gsagarraga">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4v11H4z"/><circle cx="6" cy="4.5" r="2"/><path d="M11 9h4v2s1-2.3 4-2.3 4.5 2 4.5 5.6V20h-4v-5.5c0-1.3-.5-2.5-2-2.5s-2.5 1.2-2.5 2.5V20h-4z"/></svg>
-        </a>
-        <a href="mailto:gsagarraga@gmail.com" class="icon-link" aria-label="Email" title="gsagarraga@gmail.com">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-        </a>
-      </span>
-      <br>
-      <a href="tabla.html" target="_blank" rel="noopener" class="contact-link table-link">Ver tabla de datos completa ↗</a>
+      <a href="tabla.html" target="_blank" rel="noopener" class="contact-link table-link">Ver tabla de datos completa ↗</a><div class="gs-sign"><span class="gs-id"><span class="gs-logo" aria-hidden="true">GS<span>.</span></span><span><span class="gs-name">Gonzalo Sagarraga</span><span class="gs-city">San Francisco, Córdoba, Argentina</span></span></span><div class="gs-links"><a href="https://instagram.com/gsagarraga" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://linkedin.com/in/gsagarraga" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:gsagarraga@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="m2 6 10 7L22 6"/></svg>Contacto</a><a class="gs-more" href="https://gsagarraga.github.io/">Más proyectos<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a></div></div>
     </div>
   </aside>
 
@@ -854,20 +867,7 @@
     <div class="note">
       <b style="color:var(--muted)">Fuente:</b> elaboración propia según la legislación electoral de cada provincia al 13 de diciembre de 2026.
       <br>
-      <b style="color:var(--muted)">Autor:</b> Gonzalo Sagarraga
-      <span class="contact-icons">
-        <a href="https://instagram.com/gsagarraga" target="_blank" rel="noopener" class="icon-link" aria-label="Instagram" title="Instagram: @gsagarraga">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
-        </a>
-        <a href="https://linkedin.com/in/gsagarraga" target="_blank" rel="noopener" class="icon-link" aria-label="LinkedIn" title="LinkedIn: gsagarraga">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4v11H4z"/><circle cx="6" cy="4.5" r="2"/><path d="M11 9h4v2s1-2.3 4-2.3 4.5 2 4.5 5.6V20h-4v-5.5c0-1.3-.5-2.5-2-2.5s-2.5 1.2-2.5 2.5V20h-4z"/></svg>
-        </a>
-        <a href="mailto:gsagarraga@gmail.com" class="icon-link" aria-label="Email" title="gsagarraga@gmail.com">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-        </a>
-      </span>
-      <br>
-      <a href="tabla.html" target="_blank" rel="noopener" class="contact-link table-link">Ver tabla de datos completa ↗</a>
+      <a href="tabla.html" target="_blank" rel="noopener" class="contact-link table-link">Ver tabla de datos completa ↗</a><div class="gs-sign"><span class="gs-id"><span class="gs-logo" aria-hidden="true">GS<span>.</span></span><span><span class="gs-name">Gonzalo Sagarraga</span><span class="gs-city">San Francisco, Córdoba, Argentina</span></span></span><div class="gs-links"><a href="https://instagram.com/gsagarraga" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://linkedin.com/in/gsagarraga" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:gsagarraga@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="m2 6 10 7L22 6"/></svg>Contacto</a><a class="gs-more" href="https://gsagarraga.github.io/">Más proyectos<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a></div></div>
     </div>
   </main>
 
