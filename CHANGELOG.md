@@ -1,5 +1,9 @@
 # Historial · Boletas Argentina
 
+## 2026-12-16 · Pie de página
+
+Se explicitó la autoría y se centró el grupo de enlaces de contacto en pantallas angostas. En escritorio el mapa se desplaza junto a los controles y el pie comienza después de ambas columnas.
+
 ## 2026-12-15 · Firma de autor
 
 Firma GS. al pie, enlace al índice de proyectos y conservación del favicon y de los contactos del sitio.
