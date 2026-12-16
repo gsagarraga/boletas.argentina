@@ -34,7 +34,7 @@ body :is(div,aside,button,select,input,a,section,article,header,table,td,th,span
 .compare-cta-icon svg{width:21px;height:21px}
 .compare-cta-sub{white-space:normal;font-size:.8rem}
 .compare-cta:after{content:"→";margin-left:auto;color:var(--sky);font-size:1.25rem}
-.map-col{grid-area:1/2/6/3;border-left:1px solid var(--line);padding-left:6%;align-self:stretch;min-height:clamp(465px,calc(100svh - 148px),880px);position:relative}
+.map-col{grid-area:1/2/6/3;border-left:1px solid var(--line);padding-left:6%;align-self:stretch;min-height:clamp(465px,calc(100svh - 169px),880px);position:relative}
 .map-zoom-wrap{background-image:radial-gradient(#bfa99719 .8px,transparent .9px);background-size:17px 17px}
 #mapsvg{position:absolute;inset:0;max-height:none}
 .maptop .updated{font-family:Rubik,sans-serif}
@@ -55,7 +55,7 @@ body :is(div,aside,button,select,input,a,section,article,header,table,td,th,span
 }
 @media(min-width:921px) and (max-height:900px){
  .app{padding:16px 0 10px;column-gap:5%}
- .map-col{min-height:clamp(445px,calc(100svh - 132px),770px)}
+ .map-col{min-height:clamp(445px,calc(100svh - 154px),770px)}
  .eyebrow-flag{margin-bottom:10px}
  #mainTitleSub{margin:6px 0 12px;font-size:1rem}
  .lede,.lede-more{font-size:.9rem;line-height:1.4;margin-bottom:8px}

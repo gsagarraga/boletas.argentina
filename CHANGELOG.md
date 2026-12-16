@@ -1,5 +1,9 @@
 # Historial · Boletas Argentina
 
+## 2026-12-16 · Firma GS.
+
+La frase de autoría va en una línea propia sobre el monograma y el nombre. Rubik local mantiene las iniciales del mismo color y el punto celeste en ambos tamaños.
+
 ## 2026-12-16 · Pie de página
 
 Se explicitó la autoría y se centró el grupo de enlaces de contacto en pantallas angostas. En escritorio el mapa se desplaza junto a los controles y el pie comienza después de ambas columnas.
