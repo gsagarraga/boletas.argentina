@@ -828,7 +828,7 @@
     </button>
 
     <div class="note">
-      <b style="color:var(--muted)">Fuente:</b> elaboración propia según la legislación electoral de cada provincia al 21 de diciembre de 2026.
+      <b style="color:var(--muted)">Fuente:</b> elaboración propia según la legislación electoral de cada provincia al 26 de diciembre de 2026.
       <br>
       <a href="tabla.html" target="_blank" rel="noopener" class="contact-link table-link">Ver tabla de datos completa ↗</a><div class="gs-sign"><span class="gs-id"><span class="gs-intro">Este proyecto fue desarrollado por </span><span class="gs-byline"><span class="gs-logo" aria-hidden="true">GS<span>.</span></span><span class="gs-name">Gonzalo Sagarraga</span></span><span class="gs-city">San Francisco, Córdoba, Argentina</span></span><div class="gs-links"><a href="https://instagram.com/gsagarraga" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://linkedin.com/in/gsagarraga" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:gsagarraga@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="m2 6 10 7L22 6"/></svg>Contacto</a><a class="gs-more" href="https://gsagarraga.github.io/">Más proyectos<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a></div></div>
     </div>
@@ -838,7 +838,7 @@
   <main class="mapwrap">
     <div class="map-col">
       <div class="maptop">
-        <span class="updated">ACT. 21·12·2026</span>
+        <span class="updated">ACT. 26·12·2026</span>
       </div>
       <div class="mapcanvas" id="mapcanvas">
         <div class="map-zoom-wrap" id="mapZoomWrap">
@@ -869,7 +869,7 @@
     </aside>
 
     <div class="note">
-      <b style="color:var(--muted)">Fuente:</b> elaboración propia según la legislación electoral de cada provincia al 21 de diciembre de 2026.
+      <b style="color:var(--muted)">Fuente:</b> elaboración propia según la legislación electoral de cada provincia al 26 de diciembre de 2026.
       <br>
       <a href="tabla.html" target="_blank" rel="noopener" class="contact-link table-link">Ver tabla de datos completa ↗</a><div class="gs-sign"><span class="gs-id"><span class="gs-intro">Este proyecto fue desarrollado por </span><span class="gs-byline"><span class="gs-logo" aria-hidden="true">GS<span>.</span></span><span class="gs-name">Gonzalo Sagarraga</span></span><span class="gs-city">San Francisco, Córdoba, Argentina</span></span><div class="gs-links"><a href="https://instagram.com/gsagarraga" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://linkedin.com/in/gsagarraga" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:gsagarraga@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="m2 6 10 7L22 6"/></svg>Contacto</a><a class="gs-more" href="https://gsagarraga.github.io/">Más proyectos<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a></div></div>
     </div>
@@ -1327,12 +1327,12 @@ const PROVINCES = [
   {
     id:"santacruz", name:"Santa Cruz", cat:"bup",
     boleta:"Boleta Única de Papel",
-    ley:"Código Electoral Provincial (sancionado el 26/11/2026, todavía sin promulgar)",
+    ley:"Código Electoral Provincial - Ley N° 4044 (2026), promulgada parcialmente por Decreto N° 1309/2026",
     link:"https://www.argentina.gob.ar/dine/normativa-electoral/santa-cruz",
     caracteristicas:"Poder Ejecutivo: Elección por simple mayoría considerando la provincia como distrito único.<br><br>Poder Legislativo: Doble sistema. Diputados por distrito único distribuidos según sistema D'Hont (piso del 3%); y Diputados electos a razón de uno por municipio (14 municipios) por mayoría simple.",
-    primarias:"Sin elecciones primarias por ahora: el Código Electoral sancionado el 26/11/2026 incorpora PASO obligatorias, pero el gobernador anunció que las va a vetar",
+    primarias:"Sin elecciones primarias: el Decreto 1309/2026 vetó las PASO que incorporaba el Código Electoral (Ley 4044). La Legislatura puede insistir con dos tercios de los votos",
     legislatura:"Unicameral",
-    obs:"El nuevo Código Electoral establece una Boleta Única de Sufragio para las elecciones de 2027: una sola hoja vertical (columnas por agrupación, filas por categoría, similar a la nacional), con fotos de los candidatos y casillero \"Voto lista completa\".<br><br>El gobernador anunció que vetará el Código por las PASO; a diciembre de 2026 todavía no fue promulgado."
+    obs:"El nuevo Código Electoral establece una Boleta Única de Sufragio para las elecciones de 2027: una sola hoja vertical (columnas por agrupación, filas por categoría, similar a la nacional), con fotos de los candidatos y casillero \"Voto lista completa\".<br><br>El Código se promulgó el 22/12/2026 con veto parcial: quedaron afuera las PASO y el debate obligatorio, y la boleta única sigue en pie. Según la prensa, la Legislatura tiene plazo hasta el 21/01/2027 para insistir con el texto original."
   },
   {
     id:"santafe", name:"Santa Fe", cat:"bup",
@@ -2260,7 +2260,7 @@ function buildCompareMap(svgId, legendId, selectId, updatedId, initialVarId){
   }
 
   selectEl.addEventListener('change', ()=> setVariable(selectEl.value));
-  if(updatedEl) updatedEl.textContent = 'ACT. 21·12·2026';
+  if(updatedEl) updatedEl.textContent = 'ACT. 26·12·2026';
   const startId = (initialVarId && VARIABLES.some(v=>v.id===initialVarId)) ? initialVarId : VARIABLES[0].id;
   selectEl.value = startId;
   setVariable(startId);
