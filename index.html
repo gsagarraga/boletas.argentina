@@ -828,7 +828,7 @@
     </button>
 
     <div class="note">
-      <b style="color:var(--muted)">Fuente:</b> elaboración propia según la legislación electoral de cada provincia al 26 de diciembre de 2026.
+      <b style="color:var(--muted)">Fuente:</b> elaboración propia según la legislación electoral de cada provincia al 28 de diciembre de 2026.
       <br>
       <a href="tabla.html" target="_blank" rel="noopener" class="contact-link table-link">Ver tabla de datos completa ↗</a><div class="gs-sign"><span class="gs-id"><span class="gs-intro">Este proyecto fue desarrollado por </span><span class="gs-byline"><span class="gs-logo" aria-hidden="true">GS<span>.</span></span><span class="gs-name">Gonzalo Sagarraga</span></span><span class="gs-city">San Francisco, Córdoba, Argentina</span></span><div class="gs-links"><a href="https://instagram.com/gsagarraga" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://linkedin.com/in/gsagarraga" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:gsagarraga@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="m2 6 10 7L22 6"/></svg>Contacto</a><a class="gs-more" href="https://gsagarraga.github.io/">Más proyectos<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a></div></div>
     </div>
@@ -838,7 +838,7 @@
   <main class="mapwrap">
     <div class="map-col">
       <div class="maptop">
-        <span class="updated">ACT. 26·12·2026</span>
+        <span class="updated">ACT. 28·12·2026</span>
       </div>
       <div class="mapcanvas" id="mapcanvas">
         <div class="map-zoom-wrap" id="mapZoomWrap">
@@ -869,7 +869,7 @@
     </aside>
 
     <div class="note">
-      <b style="color:var(--muted)">Fuente:</b> elaboración propia según la legislación electoral de cada provincia al 26 de diciembre de 2026.
+      <b style="color:var(--muted)">Fuente:</b> elaboración propia según la legislación electoral de cada provincia al 28 de diciembre de 2026.
       <br>
       <a href="tabla.html" target="_blank" rel="noopener" class="contact-link table-link">Ver tabla de datos completa ↗</a><div class="gs-sign"><span class="gs-id"><span class="gs-intro">Este proyecto fue desarrollado por </span><span class="gs-byline"><span class="gs-logo" aria-hidden="true">GS<span>.</span></span><span class="gs-name">Gonzalo Sagarraga</span></span><span class="gs-city">San Francisco, Córdoba, Argentina</span></span><div class="gs-links"><a href="https://instagram.com/gsagarraga" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://linkedin.com/in/gsagarraga" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:gsagarraga@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="m2 6 10 7L22 6"/></svg>Contacto</a><a class="gs-more" href="https://gsagarraga.github.io/">Más proyectos<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5H19V19"/></svg></a></div></div>
     </div>
@@ -1260,9 +1260,9 @@ const PROVINCES = [
     ley:"Ley Provincial N° 2.551 (1959)",
     link:"https://elecciones.mendoza.gob.ar/ley-electoral-de-la-provincia/",
     caracteristicas:"Poder Ejecutivo: Elección por simple mayoría considerando la provincia como distrito único.<br><br>Poder Legislativo:  A los fines de la elección de representantes para ambas cámaras, la provincia se divide en cuatro secciones. En cada una, se eligen diputados y senadores con un sistema de representación proporcional. Se distribuyen las bancas según sistema D’Hondt (piso de 3%).",
-    primarias:"Elecciones Primarias, Abiertas, Simultáneas y Obligatorias (Ley 8.619)",
+    primarias:"Sin elecciones primarias en 2027: la Legislatura suspendió por un año las PASO provinciales y municipales de la Ley 8.619 (sanción definitiva el 23/12/2026)",
     legislatura:"Bicameral",
-    obs:"La Boleta Única de Papel es vertical (similar a la nacional) con casillero \"Voto lista completa\"."
+    obs:"La Boleta Única de Papel es vertical (similar a la nacional) con casillero \"Voto lista completa\".<br><br>La reforma sancionada el 23/12/2026 agranda ese casillero (fondo blanco y borde resaltado) y aclara que una marca que se sale del casillero vale si se entiende la intención del elector."
   },
   {
     id:"misiones", name:"Misiones", cat:"partidaria",
@@ -2260,7 +2260,7 @@ function buildCompareMap(svgId, legendId, selectId, updatedId, initialVarId){
   }
 
   selectEl.addEventListener('change', ()=> setVariable(selectEl.value));
-  if(updatedEl) updatedEl.textContent = 'ACT. 26·12·2026';
+  if(updatedEl) updatedEl.textContent = 'ACT. 28·12·2026';
   const startId = (initialVarId && VARIABLES.some(v=>v.id===initialVarId)) ? initialVarId : VARIABLES[0].id;
   selectEl.value = startId;
   setVariable(startId);
@@ -2811,7 +2811,7 @@ document.getElementById('correlationExit').addEventListener('click', exitCorrela
 const STORY_STEPS = [
   {
     title: "Las primarias ya son minoría",
-    text: "Solo 7 de las 24 provincias van a tener elecciones primarias obligatorias para sus cargos locales en 2027. La ola de eliminación de las PASO no fue solo un fenómeno nacional.",
+    text: "Solo 6 de las 24 provincias van a tener elecciones primarias obligatorias para sus cargos locales en 2027. La ola de eliminación de las PASO no fue solo un fenómeno nacional.",
     variableId: "primarias",
     highlight: () => PROVINCES.filter(p => !/^sin\s+ele/i.test((p.primarias||"").trim())).map(p=>p.id)
   },
